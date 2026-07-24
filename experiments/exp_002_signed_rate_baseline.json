@@ -1,0 +1,50 @@
+{
+  "experiment_id": "exp_002_signed_rate_baseline",
+  "date": "2026-07-21",
+  "status": "completed_current_baseline",
+  "objective": "Reproduzir o tensor tridimensional por janela descrito no artigo, incorporando direção ao sinal da taxa.",
+  "dataset": {
+    "name": "MUSAN local",
+    "root": "/Users/dirceusilva/Documents/BancoDados/musan",
+    "manifest": "artifacts/musan_benchmark_manifest.jsonl",
+    "mixture_recipes": "artifacts/musan_benchmark_mixtures.jsonl",
+    "samples": {"train": 100, "validation": 100, "test": 100},
+    "pure_windows": 180,
+    "mixture_windows": 120,
+    "seed": 42
+  },
+  "pipeline": {
+    "sample_rate_hz": 8000,
+    "frame_ms": 8.0,
+    "window_seconds": 1.0,
+    "cochlear_channels": 128,
+    "signed_rates_hz": [-32, -16, -8, -4, -2, -1, 1, 2, 4, 8, 16, 32],
+    "scales_cyc_per_oct": [0.5, 1, 2, 4, 8],
+    "representation": "signed_rate",
+    "sample_tensor_shape": [128, 12, 5],
+    "hosvd_energy": 0.95,
+    "hosvd_ranks": [20, 2, 3],
+    "classifier": "three independent calibrated RBF SVMs"
+  },
+  "thresholds": {"musica": 0.42, "voz": 0.46, "outro": 0.30},
+  "test_metrics": {
+    "macro_f1": 0.6938078830488559,
+    "micro_f1": 0.6929133858267716,
+    "map": 0.6926420903654789,
+    "exact_match_accuracy": 0.24,
+    "hamming_loss": 0.39
+  },
+  "artifacts": {
+    "features": "artifacts/musan_benchmark_signed_features.npz",
+    "model": "artifacts/musan_benchmark_signed_model.joblib",
+    "uncalibrated_model": "artifacts/musan_benchmark_signed_uncalibrated.joblib",
+    "report": "artifacts/musan_benchmark_signed_report.json",
+    "uncalibrated_report": "artifacts/musan_benchmark_signed_uncalibrated_report.json"
+  },
+  "decision": "Adotar como baseline de referência. A pequena redução de métricas frente à ablação não supera a necessidade de fidelidade estrutural ao artigo.",
+  "limitations": [
+    "Amostra pequena para inferência científica.",
+    "Thresholds aumentaram recall e exact-match, mas pioraram Hamming loss.",
+    "Não houve teste de ruído por SNR separado nem reverberação."
+  ]
+}

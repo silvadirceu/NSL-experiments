@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nsl-audio"
+version = "0.1.0"
+description = "Deteção multilabel de voz, música e outros com modelo auditivo NSL"
+requires-python = ">=3.11"
+dependencies = [
+  "librosa>=0.10.2,<0.11",
+  "numba>=0.60,<0.62",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-cov>=5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,48 @@
+{
+  "experiment_id": "exp_001_direction_separate",
+  "date": "2026-07-21",
+  "status": "completed_historical_ablation",
+  "objective": "Avaliar direção upward/downward como modo tensorial independente.",
+  "dataset": {
+    "name": "MUSAN local",
+    "root": "/Users/dirceusilva/Documents/BancoDados/musan",
+    "manifest": "artifacts/musan_benchmark_manifest.jsonl",
+    "mixture_recipes": "artifacts/musan_benchmark_mixtures.jsonl",
+    "samples": {"train": 100, "validation": 100, "test": 100},
+    "pure_windows": 180,
+    "mixture_windows": 120,
+    "seed": 42
+  },
+  "pipeline": {
+    "sample_rate_hz": 8000,
+    "frame_ms": 8.0,
+    "window_seconds": 1.0,
+    "cochlear_channels": 128,
+    "rates_hz": [1, 2, 4, 8, 16, 32],
+    "scales_cyc_per_oct": [0.5, 1, 2, 4, 8],
+    "representation": "separate_direction",
+    "sample_tensor_shape": [128, 6, 5, 2],
+    "hosvd_energy": 0.95,
+    "hosvd_ranks": [20, 3, 3, 1],
+    "classifier": "three independent calibrated RBF SVMs"
+  },
+  "thresholds": {"musica": 0.42, "voz": 0.42, "outro": 0.28},
+  "test_metrics": {
+    "macro_f1": 0.700320588005317,
+    "micro_f1": 0.6984126984126984,
+    "map": 0.6983081774295686,
+    "exact_match_accuracy": 0.25,
+    "hamming_loss": 0.38
+  },
+  "artifacts": {
+    "features": "artifacts/musan_benchmark_features.npz",
+    "model": "artifacts/musan_benchmark_model.joblib",
+    "report": "artifacts/musan_benchmark_report.json"
+  },
+  "decision": "Manter como ablação. Não é o baseline fiel ao artigo porque direção foi criada como quarto modo de característica.",
+  "limitations": [
+    "Amostra pequena para inferência científica.",
+    "Artefato histórico foi criado antes da configuração representation ser explícita no código.",
+    "Não houve teste de ruído por SNR separado nem reverberação."
+  ]
+}
